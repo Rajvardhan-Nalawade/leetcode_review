@@ -1,0 +1,27 @@
+name = "leetcode-review"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# The web app (HTML/CSS/JS) is served from ./public; everything under /api goes to the worker.
+[assets]
+directory = "./public"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "leetcode-review"
+# Replace with the id printed by `npx wrangler d1 create leetcode-review`
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Every 10 minutes: sync a batch of users from LeetCode and send due reminders.
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Optional e-mail reminders through Resend (https://resend.com). To turn them on:
+#   npx wrangler secret put RESEND_API_KEY
+# then uncomment and fill in the two lines below and deploy again.
+# REMINDER_FROM must be an address on a domain you verified in Resend.
+# [vars]
+# REMINDER_FROM = "LeetCode Review <reminders@yourdomain.com>"
+# APP_URL = "https://leetcode-review.<your-subdomain>.workers.dev"
