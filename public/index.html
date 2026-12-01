@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeetCode Review</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Sign in / create account -->
+<main class="wrap" id="auth" hidden>
+  <form class="authbox" id="authForm">
+    <h1>LeetCode review</h1>
+    <p class="sub">Solve problems on LeetCode as usual. Everything you get Accepted on is logged automatically and comes back for review the next day, then at 3, 7, 14, 30 and 60 days.</p>
+    <input id="aEmail" type="email" placeholder="E-mail" autocomplete="email" required aria-label="E-mail">
+    <input id="aPass" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required minlength="8" aria-label="Password">
+    <button class="pri" id="aSubmit" type="submit">Sign in</button>
+    <p class="err" id="aErr" role="alert"></p>
+    <p class="hint"><span id="aSwitchText">New here?</span> <button type="button" class="switch" id="aSwitch">Create an account</button></p>
+  </form>
+</main>
+
+<!-- App -->
+<main class="wrap" id="app" hidden>
+  <header class="top">
+    <h1>LeetCode review</h1>
+    <div class="who"><span id="whoEmail"></span><button class="x" id="logout">Sign out</button></div>
+  </header>
+
+  <section class="setup" id="setup" hidden>
+    <h2>Connect your LeetCode account</h2>
+    <p class="sub">Enter your LeetCode username — just the name, no password. Your profile needs to be public (it is by default).</p>
+    <div class="row">
+      <input id="setupUser" placeholder="LeetCode username" aria-label="LeetCode username">
+      <button class="pri" id="setupSave">Connect</button>
+    </div>
+    <p class="err" id="setupErr" role="alert"></p>
+  </section>
+
+  <div class="stats" id="stats"></div>
+  <div class="row" style="margin:-8px 0 18px">
+    <p class="status" id="status" style="margin:0"></p>
+    <button class="x" id="syncNow">Check LeetCode now</button>
+  </div>
+
+  <h2 id="qh">Due for review</h2>
+  <p class="hint" style="margin:-6px 0 12px">Re-solve a due problem on LeetCode and it's marked reviewed automatically — or mark it here.</p>
+  <div class="queue" id="queue"></div>
+
+  <h2>Coming up</h2>
+  <div id="upcoming"></div>
+
+  <div class="bar"><h2>All solved</h2><input id="search" type="search" placeholder="Search" aria-label="Search solved problems"></div>
+  <div id="all"></div>
+
+  <h2>Add one by hand</h2>
+  <form class="add" id="add" autocomplete="off">
+    <input id="fTitle" placeholder="Problem name or link — e.g. Two Sum" required aria-label="Problem">
+    <input id="fNote" placeholder="Key idea (optional)" aria-label="Notes">
+    <button class="pri" type="submit">Add</button>
+  </form>
+
+  <h2>Settings</h2>
+  <div class="setup" style="display:grid;gap:14px">
+    <div class="row">
+      <input id="sUser" placeholder="LeetCode username" aria-label="LeetCode username">
+      <button id="sUserSave">Save username</button>
+    </div>
+    <label class="check"><input type="checkbox" id="sRemind"> <span id="sRemindText">E-mail me at 9 AM when reviews are due</span></label>
+    <p class="hint" style="margin:0">Time zone: <span id="sTz"></span> <button class="x" id="sTzFix">Use this device's time zone</button></p>
+    <div class="row">
+      <button id="importAll">Import my last 20 LeetCode solves</button>
+      <button id="export">Download my data</button>
+    </div>
+    <details><summary class="danger">Delete account</summary>
+      <div class="row" style="margin-top:8px">
+        <input id="delPass" type="password" placeholder="Your password" aria-label="Password to confirm deletion">
+        <button id="delAcct" class="danger">Delete everything</button>
+      </div>
+    </details>
+  </div>
+  <p class="hint">LeetCode is checked about once an hour for everyone, even when your computer is off.</p>
+</main>
+
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
