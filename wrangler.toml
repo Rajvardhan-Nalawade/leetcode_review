@@ -12,7 +12,7 @@ run_worker_first = ["/api/*"]
 binding = "DB"
 database_name = "leetcode-review"
 # Replace with the id printed by `npx wrangler d1 create leetcode-review`
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "a0e09a21-2b61-4b69-9e83-17beea79c942"
 
 # Every 10 minutes: sync a batch of users from LeetCode and send due reminders.
 [triggers]
